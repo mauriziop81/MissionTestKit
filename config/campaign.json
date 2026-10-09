@@ -1,0 +1,34 @@
+{
+  "_comment": "Monte Carlo campaigns (FlightTestKitBatch): how each run draws its scenario from the campaign seed. Ranges are [min, max], drawn uniformly. Changing a value changes the campaigns, not the code.",
+  "scenario": {
+    "windSpeed": [0.0, 5.0],
+    "windDirection": [0.0, 360.0],
+    "turbulence": [0.1, 1.0],
+    "dustStormProbability": 0.05,
+    "dustStorm": [3.0, 5.0],
+    "dust": [0.2, 1.5],
+    "solarHour": [8.0, 17.0],
+    "altitude": [3.5, 10.0],
+    "waypointDistance": [10.0, 60.0]
+  },
+  "faults": {
+    "_comment": "Probability of each fault in a run when faults are enabled (the rest of the runs have none); the fault starts faultDelay seconds after the start of the cruise",
+    "rangefinder": 0.10,
+    "navcam": 0.10,
+    "gust": 0.15,
+    "battery": 0.05,
+    "faultDelay": [2.0, 12.0],
+    "gustAcceleration": [-2.0, 1.0],
+    "gustDuration": [1.0, 4.0],
+    "batteryLevel": 22.0
+  },
+  "worldScale": {
+    "_comment": "Factors applied to the drawn wind, turbulence and dust on each world of worlds.json (missing: 1)"
+  },
+  "mission": {
+    "_comment": "Takeoff after takeoffTick seconds on the pad; a run ends after maxTicks seconds; a landing farther than homeTolerance from the pad is LANDED_OFF_TARGET",
+    "takeoffTick": 5,
+    "maxTicks": 300,
+    "homeTolerance": 2.0
+  }
+}

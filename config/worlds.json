@@ -1,0 +1,19 @@
+{
+  "_comment": "The world of FlightTestKit: parameters sent to the simulator (MtkDeployment.heliSim, 'sim') and, if needed, to the flight software (MtkDeployment.flightCtrl, 'fsw'). Single source for the dashboard, the flight tests and the Monte Carlo runner. Names are F Prime parameter names (<NAME>_PRM_SET). The vehicle and its flight software are designed for Mars; the values can be changed (a thinner or hotter air, another gravity): the flight software measures the gravity on the pad and the air density with its air data sensors, and derives its limits from them, so nothing has to be set for it.",
+  "mars": {
+    "label": "Mars",
+    "description": "Jezero crater: thin CO2 air (720 Pa, about 1.5% of the air on Earth) and 0.38 g. The rotors spin fast (about 2400 rpm) with a small thrust margin.",
+    "sim": {
+      "GRAVITY": 3.721,
+      "GAS_CONSTANT": 188.9,
+      "SURFACE_PRESSURE": 720.0,
+      "TEMP_MEAN": 220.0,
+      "TEMP_AMPLITUDE": 30.0,
+      "DAY_LENGTH": 88775.0,
+      "WIND_SPEED": 2.0,
+      "TURBULENCE": 0.5,
+      "DUST_OPACITY": 0.5
+    },
+    "fsw": {}
+  }
+}

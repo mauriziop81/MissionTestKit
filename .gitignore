@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+fprime-venv/
+
+# Data of the dashboard (flight recordings, saved pilots, vehicle in use, test runs, campaigns)
+recordings/
+
+# Builds of F´ (the project MissionTestKitProject is built inside the repository)
+build-fprime-*/
+build-artifacts/
+logs/
+
+# Personal scripts: copy between a Windows working copy and WSL (paths of one machine)
+sync_to_wsl.sh
+sync_from_wsl.sh
+
+# Editors and systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

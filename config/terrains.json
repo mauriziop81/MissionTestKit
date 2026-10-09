@@ -1,0 +1,29 @@
+{
+  "_comment": "Terrain presets: seed, share of the ground covered by sand (TERRAIN_SAND, 0..1), number and size of the generated rocks (TERRAIN_ROCKS, -1 = from the seed; TERRAIN_ROCK_SIZE) and rocks placed by hand ([x, y, radius, height] in meters, SIM_PLACE_ROCK). The terrains saved from the dashboard are kept in the recordings directory (terrains.json), not here.",
+  "airfield": {
+    "label": "Jezero airfield (default)",
+    "description": "The default terrain: gentle hills, a few sand patches, 12 rocks. The terrain of the flight tests.",
+    "seed": 1, "sand": 0.03, "rocks": -1, "rockSize": 1.0, "placed": []
+  },
+  "plain": {
+    "label": "Calibration plain",
+    "description": "No sand and no rocks: only the hills. For tuning and first flights, where the camera always sees the ground.",
+    "seed": 5, "sand": 0.0, "rocks": 0, "rockSize": 1.0, "placed": []
+  },
+  "rock-garden": {
+    "label": "Rock garden",
+    "description": "Many large rocks and little sand: the rangefinder sees the rocks and the vehicle climbs over them; landing in the wrong place tips it over.",
+    "seed": 7, "sand": 0.02, "rocks": 35, "rockSize": 1.3, "placed": []
+  },
+  "dunes": {
+    "label": "Dune field",
+    "description": "Most of the ground is smooth sand: the navigation camera loses the ground easily. To test the camera search and the route check (yellow and red points).",
+    "seed": 3, "sand": 0.6, "rocks": 6, "rockSize": 0.8, "placed": []
+  },
+  "slalom": {
+    "label": "Obstacle slalom",
+    "description": "The default ground without generated rocks, with five tall rocks placed in a line to the east: fly a route between them, or over them.",
+    "seed": 1, "sand": 0.03, "rocks": 0, "rockSize": 1.0,
+    "placed": [[15, 0, 2.0, 3.0], [24, 7, 2.0, 4.0], [33, -6, 2.5, 4.0], [42, 7, 2.0, 3.5], [51, -4, 2.5, 5.0]]
+  }
+}

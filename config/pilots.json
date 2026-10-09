@@ -1,0 +1,128 @@
+{
+  "_comment": "Pilot profiles: tunings of the flight software (MtkDeployment.flightCtrl parameters, <NAME>_PRM_SET). Every profile sets the same parameters, so switching profile always gives the same result. Nothing depends on the world: the flight software measures the gravity and the air and derives its limits (e.g. the largest horizontal acceleration from MAX_TILT and the thrust margin).",
+  "_ranges": {"CRUISE_SPEED": [0.3, 6.0], "MAX_TILT": [0.1, 0.7], "POS_GAIN": [0.2, 1.5], "CLIMB_RATE": [0.3, 3.0], "DESCENT_RATE": [0.3, 2.0], "LANDING_SPEED": [0.2, 1.0], "HVEL_INT_GAIN": [0.0, 1.5], "ATT_INT_GAIN": [0.0, 15.0], "NAV_SEARCH_TIME": [0.0, 30.0], "NAV_SEARCH_CLIMB": [-3.0, 3.0], "BLIND_LANDING_SPEED": [0.2, 0.8], "BATTERY_RESERVE": [10.0, 60.0], "NAV_LOST_ACTION": [0, 2], "NAV_TIMEOUT": [0.5, 6.0], "NAV_RETURN_SPEED": [0.3, 3.0], "NAV_RETURN_MARGIN": [0.0, 6.0], "LOW_BATTERY_ACTION": [0, 1], "BATTERY_CRITICAL": [5.0, 40.0]},
+  "_rules": {
+    "NAV_LOST_ACTION": {"when": "The navigation camera loses the ground in flight", "options": {"0": "Search: a little lower, a figure-eight, then land", "1": "Fly back to the last ground it saw well (out of sand), then search", "2": "Land at once, where it is"}},
+    "LOW_BATTERY_ACTION": {"when": "The battery falls below the reserve in flight", "options": {"0": "Land here", "1": "Fly home and land there (below BATTERY_CRITICAL: land here)"}}
+  },
+  "standard": {
+    "label": "Standard",
+    "description": "Tuned like Ingenuity: cruise at 2 m/s, at most 29° of tilt. If the camera loses the ground it goes 1.5 m lower (where it sees the small details) and flies a figure-eight for 8 s before landing.",
+    "fsw": {
+      "CRUISE_SPEED": 2.0,
+      "MAX_TILT": 0.5,
+      "POS_GAIN": 0.6,
+      "CLIMB_RATE": 1.5,
+      "DESCENT_RATE": 1.0,
+      "LANDING_SPEED": 0.5,
+      "HVEL_INT_GAIN": 0.3,
+      "ATT_INT_GAIN": 6.0,
+      "NAV_SEARCH_TIME": 8.0,
+      "NAV_SEARCH_CLIMB": -1.5,
+      "BLIND_LANDING_SPEED": 0.4,
+      "BATTERY_RESERVE": 25.0,
+      "NAV_LOST_ACTION": 0,
+      "NAV_TIMEOUT": 3.0,
+      "NAV_RETURN_SPEED": 1.0,
+      "NAV_RETURN_MARGIN": 2.0,
+      "LOW_BATTERY_ACTION": 0,
+      "BATTERY_CRITICAL": 12.0
+    }
+  },
+  "fast": {
+    "label": "Fast",
+    "description": "Twice the cruise speed (4 m/s), faster climbs and descents, up to 34° of tilt. Covers long routes quickly, but at that speed the camera loses track of the ground more easily and the battery drains faster.",
+    "fsw": {
+      "CRUISE_SPEED": 4.0,
+      "MAX_TILT": 0.6,
+      "POS_GAIN": 0.8,
+      "CLIMB_RATE": 2.5,
+      "DESCENT_RATE": 1.5,
+      "LANDING_SPEED": 0.6,
+      "HVEL_INT_GAIN": 0.3,
+      "ATT_INT_GAIN": 6.0,
+      "NAV_SEARCH_TIME": 6.0,
+      "NAV_SEARCH_CLIMB": -1.5,
+      "BLIND_LANDING_SPEED": 0.4,
+      "BATTERY_RESERVE": 25.0,
+      "NAV_LOST_ACTION": 0,
+      "NAV_TIMEOUT": 3.0,
+      "NAV_RETURN_SPEED": 1.0,
+      "NAV_RETURN_MARGIN": 2.0,
+      "LOW_BATTERY_ACTION": 0,
+      "BATTERY_CRITICAL": 12.0
+    }
+  },
+  "cautious": {
+    "label": "Cautious",
+    "description": "Slow and gentle: 1 m/s, at most 17° of tilt, soft landings, a larger battery reserve (35%). If the camera loses the ground it goes 1 m lower and searches for 10 s. For difficult terrain and first flights.",
+    "fsw": {
+      "CRUISE_SPEED": 1.0,
+      "MAX_TILT": 0.3,
+      "POS_GAIN": 0.5,
+      "CLIMB_RATE": 1.0,
+      "DESCENT_RATE": 0.7,
+      "LANDING_SPEED": 0.3,
+      "HVEL_INT_GAIN": 0.3,
+      "ATT_INT_GAIN": 6.0,
+      "NAV_SEARCH_TIME": 10.0,
+      "NAV_SEARCH_CLIMB": -1.0,
+      "BLIND_LANDING_SPEED": 0.3,
+      "BATTERY_RESERVE": 35.0,
+      "NAV_LOST_ACTION": 0,
+      "NAV_TIMEOUT": 3.0,
+      "NAV_RETURN_SPEED": 1.0,
+      "NAV_RETURN_MARGIN": 2.0,
+      "LOW_BATTERY_ACTION": 0,
+      "BATTERY_CRITICAL": 12.0
+    }
+  },
+  "windy": {
+    "label": "Windy",
+    "description": "For strong wind: faster wind compensation and stronger attitude integrators, up to 31° of tilt to lean into the wind, cruise at 1.5 m/s, battery reserve 30% (fighting the wind costs energy).",
+    "fsw": {
+      "CRUISE_SPEED": 1.5,
+      "MAX_TILT": 0.55,
+      "POS_GAIN": 0.7,
+      "CLIMB_RATE": 1.5,
+      "DESCENT_RATE": 1.0,
+      "LANDING_SPEED": 0.5,
+      "HVEL_INT_GAIN": 0.8,
+      "ATT_INT_GAIN": 10.0,
+      "NAV_SEARCH_TIME": 8.0,
+      "NAV_SEARCH_CLIMB": -1.0,
+      "BLIND_LANDING_SPEED": 0.4,
+      "BATTERY_RESERVE": 30.0,
+      "NAV_LOST_ACTION": 0,
+      "NAV_TIMEOUT": 3.0,
+      "NAV_RETURN_SPEED": 1.0,
+      "NAV_RETURN_MARGIN": 2.0,
+      "LOW_BATTERY_ACTION": 0,
+      "BATTERY_CRITICAL": 12.0
+    }
+  },
+  "sand-safe": {
+    "label": "Sand-safe",
+    "description": "Standard, but if the camera loses the ground (e.g. over smooth sand) it declares it lost after 1.5 s (not 3) and flies back at once, at 2 m/s and without the camera, to 3 m beyond the last point where it saw the ground well, and stops there hovering, waiting for a command (a short blind phase: without the camera the position drifts more every second). If it still sees nothing there it searches and lands like Standard.",
+    "fsw": {
+      "CRUISE_SPEED": 2.0,
+      "MAX_TILT": 0.5,
+      "POS_GAIN": 0.6,
+      "CLIMB_RATE": 1.5,
+      "DESCENT_RATE": 1.0,
+      "LANDING_SPEED": 0.5,
+      "HVEL_INT_GAIN": 0.3,
+      "ATT_INT_GAIN": 6.0,
+      "NAV_SEARCH_TIME": 8.0,
+      "NAV_SEARCH_CLIMB": -1.5,
+      "BLIND_LANDING_SPEED": 0.4,
+      "BATTERY_RESERVE": 25.0,
+      "NAV_LOST_ACTION": 1,
+      "NAV_TIMEOUT": 1.5,
+      "NAV_RETURN_SPEED": 2.0,
+      "NAV_RETURN_MARGIN": 3.0,
+      "LOW_BATTERY_ACTION": 0,
+      "BATTERY_CRITICAL": 12.0
+    }
+  }
+}

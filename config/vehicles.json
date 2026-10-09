@@ -1,0 +1,162 @@
+{
+  "_comment": "Vehicles of the dashboard (header button). A vehicle sets parameters of the simulator ('sim': the vehicle of the simulated world, its rotors and its sensors) and of the flight software ('fsw': its model of the vehicle and its settings); every vehicle sets the same parameters, so that switching always gives the same vehicle. 'flightSoftware' is the F´ component that flies it; 'groundHeading': no sun sensor, the dashboard gives the heading (SET_HEADING) before each takeoff, as the ground team did. The first vehicle is the default one; the flight tests fly the one named in test_heli_flight.py.",
+  "ingenuity": {
+    "label": "Ingenuity",
+    "icon": "🚁",
+    "type": "helicopter",
+    "flightSoftware": "FlightCtrl",
+    "description": "As it flew on Mars (2021–2024): 1.8 kg, two coaxial rotors of 1.2 m. IMU, laser rangefinder, navigation camera. No air data or sun sensor: the team loaded the gravity and the air density of the season and gave the heading before each flight. If the air changes and the values are not updated, the vehicle flies with wrong limits.",
+    "sensors": ["IMU (gyros, accelerometers)", "Laser rangefinder", "Navigation camera"],
+    "groundHeading": true,
+    "sim": {
+      "ROTOR_COUNT": 2, "MASS": 1.8, "INERTIA_XY": 0.035, "INERTIA_Z": 0.045, "ROTOR_RADIUS": 0.605,
+      "MAX_ROTOR_RPM": 2800.0, "MOTOR_TIME_CONSTANT": 0.05, "CONTROL_TORQUE_ARM": 0.06, "ROTOR_DRAG_COEFF": 1.0,
+      "FLAP_MOMENT_ARM": 0.3, "COAXIAL_POWER_FACTOR": 1.16, "YAW_IMBALANCE": 0.003, "ROTOR_HEIGHT": 0.63,
+      "BODY_DRAG_AREA": 0.1, "BATTERY_CAPACITY": 35.0,
+      "AIR_DATA_SENSOR": 0, "SUN_SENSOR": 0
+    },
+    "fsw": {
+      "ROTOR_COUNT": 2, "VEHICLE_MASS": 1.8, "VEHICLE_INERTIA_XY": 0.035, "VEHICLE_INERTIA_Z": 0.045,
+      "ROTOR_RADIUS": 0.605, "MAX_ROTOR_RPM": 2800.0, "ROTOR_DRAG_COEFF": 1.0, "FLAP_MOMENT_ARM": 0.3,
+      "CONTROL_TORQUE_ARM": 0.06,
+      "AUTO_ADAPT": 0
+    }
+  },
+  "ingenuity-plus": {
+    "label": "Ingenuity+",
+    "icon": "🚁",
+    "type": "helicopter",
+    "flightSoftware": "FlightCtrl",
+    "description": "Ingenuity with two sensors it did not have: air data sensors (pressure, temperature) and a sun sensor. The flight software measures the gravity and the air by itself and adapts its limits; the sun sensor gives the heading on the ground. A more advanced vehicle than the real one.",
+    "sensors": ["IMU (gyros, accelerometers)", "Laser rangefinder", "Navigation camera", "Air data sensors (added)", "Sun sensor (added)"],
+    "groundHeading": false,
+    "sim": {
+      "ROTOR_COUNT": 2, "MASS": 1.8, "INERTIA_XY": 0.035, "INERTIA_Z": 0.045, "ROTOR_RADIUS": 0.605,
+      "MAX_ROTOR_RPM": 2800.0, "MOTOR_TIME_CONSTANT": 0.05, "CONTROL_TORQUE_ARM": 0.06, "ROTOR_DRAG_COEFF": 1.0,
+      "FLAP_MOMENT_ARM": 0.3, "COAXIAL_POWER_FACTOR": 1.16, "YAW_IMBALANCE": 0.003, "ROTOR_HEIGHT": 0.63,
+      "BODY_DRAG_AREA": 0.1, "BATTERY_CAPACITY": 35.0,
+      "AIR_DATA_SENSOR": 1, "SUN_SENSOR": 1
+    },
+    "fsw": {
+      "ROTOR_COUNT": 2, "VEHICLE_MASS": 1.8, "VEHICLE_INERTIA_XY": 0.035, "VEHICLE_INERTIA_Z": 0.045,
+      "ROTOR_RADIUS": 0.605, "MAX_ROTOR_RPM": 2800.0, "ROTOR_DRAG_COEFF": 1.0, "FLAP_MOMENT_ARM": 0.3,
+      "CONTROL_TORQUE_ARM": 0.06,
+      "AUTO_ADAPT": 1
+    }
+  },
+  "mars-drone": {
+    "label": "Mars drone",
+    "icon": "✚",
+    "type": "multirotor",
+    "flightSoftware": "FlightCtrl",
+    "description": "A concept: a quadcopter for Mars, 3 kg, four rotors of 1.1 m on arms of 0.8 m (in the thin air a drone needs large, fast rotors). No swashplate: the attitude comes from the differences of thrust of the four rotors, shared by a motor mixer. Same flight software as Ingenuity, with the model of this vehicle. Sensors of Ingenuity+.",
+    "sensors": ["IMU (gyros, accelerometers)", "Laser rangefinder", "Navigation camera", "Air data sensors", "Sun sensor"],
+    "groundHeading": false,
+    "sim": {
+      "ROTOR_COUNT": 4, "MASS": 3.0, "INERTIA_XY": 0.5, "INERTIA_Z": 0.95, "ROTOR_RADIUS": 0.55,
+      "MAX_ROTOR_RPM": 3200.0, "MOTOR_TIME_CONSTANT": 0.08, "CONTROL_TORQUE_ARM": 0.25, "ROTOR_DRAG_COEFF": 0.5,
+      "FLAP_MOMENT_ARM": 0.1, "COAXIAL_POWER_FACTOR": 1.0, "YAW_IMBALANCE": 0.0, "ROTOR_HEIGHT": 0.35,
+      "BODY_DRAG_AREA": 0.15, "BATTERY_CAPACITY": 60.0,
+      "AIR_DATA_SENSOR": 1, "SUN_SENSOR": 1
+    },
+    "fsw": {
+      "ROTOR_COUNT": 4, "VEHICLE_MASS": 3.0, "VEHICLE_INERTIA_XY": 0.5, "VEHICLE_INERTIA_Z": 0.95,
+      "ROTOR_RADIUS": 0.55, "MAX_ROTOR_RPM": 3200.0, "ROTOR_DRAG_COEFF": 0.5, "FLAP_MOMENT_ARM": 0.1,
+      "CONTROL_TORQUE_ARM": 0.25,
+      "AUTO_ADAPT": 1
+    }
+  },
+  "curiosity": {
+    "label": "Curiosity-like rover",
+    "icon": "🛻",
+    "type": "rover",
+    "flightSoftware": "DriveCtrl",
+    "description": "A six-wheeled rover like Curiosity (simplified): skid steering, about 900 kg, RTG power day and night. It drives to points and routes, turns in place, and stops by itself in front of rocks, when the wheels slip, when it leans too much, when the battery is low or when the visual odometry is lost; then it waits for the ground. Faster than the real one (0.15 m/s instead of 0.04) to keep the drives short.",
+    "sensors": ["Wheel odometry", "IMU (gyro, accelerometers)", "Navigation cameras (visual odometry)", "Hazard cameras", "Sun sensor"],
+    "groundHeading": false,
+    "sim": {
+      "TRACK_WIDTH": 2.2, "WHEELBASE": 2.0, "MAX_WHEEL_SPEED": 0.15, "GROUND_CLEARANCE": 0.6, "ROLLOVER_TILT": 35.0,
+      "AVIONICS_POWER": 70.0, "DRIVE_POWER": 150.0, "RTG_POWER": 110.0, "BATTERY_CAPACITY": 1600.0,
+      "SLIP_FIRM": 0.03, "SLIP_SAND": 0.3, "SLIP_PER_DEG": 0.02, "SINK_SLOPE": 12.0,
+      "HAZCAM_RANGE": 4.0, "HAZCAM_HALF_FOV": 35.0, "HAZARD_ROCK_HEIGHT": 0.25,
+      "START_X": 0.0, "START_Y": 0.0
+    },
+    "fsw": {
+      "DRIVE_SPEED": 0.15, "TURN_RATE": 6.0, "TRACK_WIDTH": 2.2, "HAZARD_DISTANCE": 1.0, "SLIP_LIMIT": 0.6,
+      "TILT_LIMIT": 25.0, "BATTERY_RESERVE": 20.0, "VO_LOST_LIMIT": 10.0,
+      "START_X": 0.0, "START_Y": 0.0
+    }
+  },
+  "rover-ingenuity": {
+    "label": "Rover + Ingenuity",
+    "icon": "🛻🚁",
+    "type": "rover-helicopter",
+    "flightSoftware": "DriveCtrl + FlightCtrl",
+    "available": false,
+    "planned": "Not selectable yet: the two vehicles already run together (and are tested), but the rover needs a terrain with a gentler relief to drive beyond the pad, and they do not see each other yet (see the roadmap, §4 and §5).",
+    "description": "The Curiosity-like rover and Ingenuity travel together, as Perseverance and Ingenuity did: two vehicles, each with its own software and simulator, on the same terrain at the same time. The helicopter takes off from its pad at the origin and scouts ahead (pictures of the way), the rover parks 3 m south of the pad and drives where the scouting says it is safe.",
+    "sensors": ["Helicopter: IMU, laser rangefinder, navigation camera, color camera", "Rover: wheel odometry, IMU, navigation cameras (visual odometry), hazard cameras, sun sensor"],
+    "groundHeading": true,
+    "sim": {
+      "ROTOR_COUNT": 2, "MASS": 1.8, "INERTIA_XY": 0.035, "INERTIA_Z": 0.045, "ROTOR_RADIUS": 0.605,
+      "MAX_ROTOR_RPM": 2800, "MOTOR_TIME_CONSTANT": 0.05, "CONTROL_TORQUE_ARM": 0.06, "ROTOR_DRAG_COEFF": 1,
+      "FLAP_MOMENT_ARM": 0.3, "COAXIAL_POWER_FACTOR": 1.16, "YAW_IMBALANCE": 0.003, "ROTOR_HEIGHT": 0.63,
+      "BODY_DRAG_AREA": 0.1, "BATTERY_CAPACITY": 35, "AIR_DATA_SENSOR": 0, "SUN_SENSOR": 0
+    },
+    "fsw": {
+      "ROTOR_COUNT": 2, "VEHICLE_MASS": 1.8, "VEHICLE_INERTIA_XY": 0.035, "VEHICLE_INERTIA_Z": 0.045,
+      "ROTOR_RADIUS": 0.605, "MAX_ROTOR_RPM": 2800, "ROTOR_DRAG_COEFF": 1, "FLAP_MOMENT_ARM": 0.3,
+      "CONTROL_TORQUE_ARM": 0.06, "AUTO_ADAPT": 0
+    },
+    "roverSim": {
+      "TRACK_WIDTH": 2.2, "WHEELBASE": 2, "MAX_WHEEL_SPEED": 0.15, "GROUND_CLEARANCE": 0.6,
+      "ROLLOVER_TILT": 35, "AVIONICS_POWER": 70, "DRIVE_POWER": 150, "RTG_POWER": 110,
+      "BATTERY_CAPACITY": 1600, "SLIP_FIRM": 0.03, "SLIP_SAND": 0.3, "SLIP_PER_DEG": 0.02, "SINK_SLOPE": 12,
+      "HAZCAM_RANGE": 4, "HAZCAM_HALF_FOV": 35, "HAZARD_ROCK_HEIGHT": 0.25, "START_X": 0, "START_Y": -3
+    },
+    "roverFsw": {
+      "DRIVE_SPEED": 0.15, "TURN_RATE": 6, "TRACK_WIDTH": 2.2, "HAZARD_DISTANCE": 1, "SLIP_LIMIT": 0.6,
+      "TILT_LIMIT": 25, "BATTERY_RESERVE": 20, "VO_LOST_LIMIT": 10, "START_X": 0, "START_Y": -3
+    }
+  },
+  "cubesat": {
+    "label": "Mars CubeSat (3U)",
+    "beta": true,
+    "icon": "🛰️",
+    "type": "cubesat",
+    "flightSoftware": "AdcsCtrl",
+    "description": "A 3U CubeSat (4 kg, 34 cm long) in a 400 km polar orbit around Mars, like the MarCO CubeSats that flew to Mars in 2018. Out of the deployer it tumbles: the attitude software damps the rotation with three reaction wheels, turns the solar panels to the Sun, then points its camera at Mars or at a target on the surface and takes pictures. Cold gas thrusters unload the wheels. In the shadow of Mars it lives on its battery. The orbit runs 5 times faster than real time (TIME_WARP): one orbit in 24 minutes; faster, the camera could not follow the nadir (it would have to turn faster than the star tracker can see).",
+    "sensors": ["Gyros", "Star tracker", "Coarse sun sensors", "Orbit from the ground (Deep Space Network)", "Reaction wheels (3)", "Cold gas thrusters", "Camera"],
+    "groundHeading": false,
+    "view": "orbit",
+    "sim": {
+      "ORBIT_ALTITUDE": 400.0, "INCLINATION": 93.0, "ASCENDING_NODE": 0.0, "START_ANOMALY": 0.0, "TIME_WARP": 5.0,
+      "INERTIA_X": 0.035, "INERTIA_Y": 0.035, "INERTIA_Z": 0.008, "WHEEL_MAX_TORQUE": 0.002,
+      "WHEEL_MAX_MOMENTUM": 0.01, "THRUSTER_TORQUE": 0.001, "START_RATE": 4.0, "BATTERY_CAPACITY": 40.0
+    },
+    "fsw": {
+      "INERTIA_X": 0.035, "INERTIA_Y": 0.035, "INERTIA_Z": 0.008, "WHEEL_MAX_TORQUE": 0.002,
+      "WHEEL_MAX_MOMENTUM": 0.01, "THRUSTER_TORQUE": 0.001, "BATTERY_RESERVE": 30.0
+    }
+  },
+  "ai-revolution": {
+    "label": "AI Revolution rover",
+    "icon": "🤖",
+    "type": "rover",
+    "flightSoftware": "AiPlanner + drive software",
+    "available": false,
+    "planned": "Not selectable yet: it needs the rover, the materials of the ground and the instruments of docs/FEATURES.md (§3, §4, §6, §8).",
+    "description": "A rover of the future that plans its own day: it receives goals from the ground in plain words, looks at its pictures and at the results of its instruments, changes the plan when it finds something interesting or a risk, and explains every decision. A supervisor in the drive software keeps hard safety rules and refuses any action that breaks them: the AI proposes, the supervisor decides.",
+    "sensors": [
+      "On-board AI computer (AiPlanner: language and vision models)",
+      "Safety supervisor (slopes, battery, temperatures, forbidden areas, radio link)",
+      "Wheel odometry, IMU, sun sensor",
+      "Hazcams, Navcams, Mastcam (color, zoom)",
+      "Robotic arm: MAHLI microscope, APXS, drill",
+      "ChemCam laser",
+      "On-board laboratory (SAM, CheMin) for the samples",
+      "REMS weather station, RAD, DAN",
+      "RTG power"
+    ]
+  }
+}
