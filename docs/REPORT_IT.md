@@ -186,7 +186,7 @@ Dopo la correzione dell'odometria senza altimetro: **25 crash**. Le scivolate re
 | Validazione su dati reali | ❌ | ❌ (dipende dal modello) | ✅ |
 | Risorse | leggerissimo, WSL senza GPU | pesante, serve GPU | infrastruttura dedicata |
 
-**In sintesi:** per *questo* velivolo ora copriamo quasi tutti i fenomeni che contano, con modelli semplificati. Siamo alla pari o sopra Gazebo su Marte, perché Gazebo non sa nulla di aria rarefatta e polvere, ma sotto su grafica e completezza dello stimatore. Restiamo sotto i simulatori NASA soprattutto perché il nostro modello è *plausibile ma non validato*.
+**In sintesi:** per *questo* velivolo copriamo molti dei fenomeni che contano, con modelli semplificati. Rispetto a Gazebo/PX4 il vantaggio è l'integrazione nativa con F´ e un modello di aria rarefatta e polvere che Gazebo non ha di serie; Gazebo e PX4 restano superiori per grafica e completezza dello stimatore. Rispetto ai simulatori NASA/JPL siamo sotto soprattutto perché il nostro modello è *plausibile ma non validato*. La tabella è una valutazione qualitativa dell'autore, non una misura.
 
 ## 7. Pro del nostro ambiente
 

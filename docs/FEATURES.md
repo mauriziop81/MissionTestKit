@@ -2,6 +2,9 @@
 
 *Author: Maurizio Pagano, Italy — mpagano81@gmail.com*
 
+> **Note:** this is a plan, not a description of the current state. Only the items marked *done* (and,
+> in part, *beta* or *first version*) exist; everything marked *planned* is not implemented.
+
 Where MissionTestKit is going. It started as a test bench for **one kind of vehicle**, a Mars helicopter in
 three versions (Ingenuity as it flew, Ingenuity+ with two more sensors, a concept Mars drone). Today it also
 has **a rover** and **a CubeSat in orbit**, each with its own F´ software and simulator; **the helicopter

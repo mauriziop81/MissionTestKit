@@ -1,15 +1,14 @@
 <div align="center">
-  
-# 🚀 MissionTestKit 
 
-**A High-Fidelity Software-in-the-Loop (SIL) Test Bench for NASA F´ (F Prime)**
+# MissionTestKit
 
-[![F Prime](https://img.shields.io/badge/NASA-F%20Prime-1B365D?style=for-the-badge&logo=nasa)](https://github.com/nasa/fprime)
+**A deterministic software-in-the-loop (SIL) test bench for flight software built on F´ (F Prime), with simplified models of Mars vehicles**
+
+[![Built on F Prime](https://img.shields.io/badge/built%20on-F%20Prime-1B365D?style=for-the-badge)](https://github.com/nasa/fprime)
 [![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)]()
 [![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)]()
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=for-the-badge)](LICENSE)
 
-*Test your extraterrestrial flight software on Earth.*
 </div>
 
 ![MissionTestKit Dashboard 3D](docs/img/dashboard-full.jpg)
@@ -20,7 +19,7 @@
     <td><img src="docs/img/route-weather-3d.jpg" alt="A planned route with the weather along it"></td>
   </tr>
   <tr>
-    <td align="center"><sub>Ingenuity flying to a waypoint: attitude, height, rotors, battery and wind live</sub></td>
+    <td align="center"><sub>Ingenuity-class helicopter flying to a waypoint: attitude, height, rotors, battery and wind live</sub></td>
     <td align="center"><sub>A route planned on the terrain, with the weather along the way</sub></td>
   </tr>
   <tr>
@@ -28,47 +27,56 @@
     <td><img src="docs/img/view3d-follow.jpg" alt="Follow view of the helicopter"></td>
   </tr>
   <tr>
-    <td align="center"><sub>Over smooth sand the navigation camera loses the ground: the flight software searches, then lands</sub></td>
-    <td align="center"><sub>Follow view: the real F´ flight software holding a hover</sub></td>
+    <td align="center"><sub>Over smooth sand the simulated navigation camera loses the ground: the flight software searches, then lands</sub></td>
+    <td align="center"><sub>Follow view: the F´ flight software holding a hover</sub></td>
   </tr>
 </table>
 
 ---
 
-**MissionTestKit** (formerly FlightTestKit) is a comprehensive simulation and verification framework built directly on top of the **NASA F´ (F Prime)** flight software framework. It allows you to run your real flight software in a closed-loop deterministic simulation with a physical environment, without ever leaving the F´ ecosystem.
+> **Status: a prototype, not a validated tool.**
+> * The vehicle models are **simplified and have not been validated or calibrated against real flight data**. The numbers are plausible for the vehicle class, nothing more. See [Known limitations](#known-limitations).
+> * The flight software included here is a **baseline written for this test bench**. It is not flight-qualified.
+> * It was **developed largely with generative AI** (Claude, through Claude Code), directed and checked by the author, with every change built and run against the tests. See the [AI disclosure](docs/README.md#use-of-generative-ai).
+> * **Not affiliated with, endorsed by or sponsored by NASA, JPL or the F´ project.** "F´", "Ingenuity" and "Curiosity" are used only to name the framework and to describe the class of vehicle being modelled.
 
-## 🛸 Supported Vehicles
+---
 
-The toolkit provides fully simulated physical environments and baseline autonomous flight software for three planetary regimes:
+**MissionTestKit** (formerly FlightTestKit) is a simulation and test framework built on **F´ (F Prime)**, the open-source flight software framework from NASA JPL. It runs flight software components in a closed loop against a simulated vehicle and environment, inside F´ itself, with the F´ ports as the boundary between the two.
 
-### 🚁 Mars Helicopter (Ingenuity-class)
-- **Physics**: 6-DOF rigid body, coaxial rotor aerodynamics, ground effect, and blade flapping.
-- **Environment**: Martian atmospheric density, procedural wind/turbulence, and diurnal temperature cycles.
-- **Flight Software**: 50Hz cascaded PID controllers, visual odometry navigation filter (EKF-like), and autonomous fault recovery (e.g., lost navigation search patterns).
+## Vehicles
 
-### 🤖 Mars Rover (Curiosity-class)
+The toolkit includes simplified simulation models and baseline flight software for three kinds of vehicle:
+
+### Mars helicopter (Ingenuity-class)
+- **Physics**: 6-DOF rigid body, coaxial rotor aerodynamics, ground effect, blade flapping.
+- **Environment**: Martian atmospheric density, procedural wind and turbulence, diurnal temperature cycle.
+- **Flight software**: 50 Hz cascaded PID controllers, a fixed-gain, Kalman-style navigation filter fed by IMU, rangefinder and visual odometry (not a full EKF with covariances), and autonomous fault recovery such as a search pattern when navigation is lost.
+
+### Mars rover (Curiosity-class)
 - **Physics**: 6-wheel skid steering, slip on sand and slopes, rocks that block the wheels, roll-over, RTG power.
-- **Flight Software**: Autonomous route planning, visual hazard detection, and automatic safety stops.
+- **Flight software**: route driving, visual hazard detection, automatic safety stops.
 
-### 🛰️ Orbital CubeSat (3U)
-- **Physics**: J2 orbital propagation around Mars, eclipses in the shadow of Mars, gravity gradient and solar pressure torques. *(Beta)*
-- **Flight Software**: 3-axis Attitude Determination and Control (ADCS), reaction wheels, star tracker, and cold-gas thrusters.
-
----
-
-## ✨ Key Features
-
-* **Strict Software-in-the-Loop (SIL)**: The Flight Software components are strictly separated from the Simulation components. The FSW only receives corrupted, delayed, and noisy sensor data (IMU, Rangefinder, Visual Odometry).
-* **Deterministic Execution**: Runs synchronously inside an F´ rate group. No threading jitter. Ideal for automated testing and Monte Carlo campaigns.
-* **Zero-Recompilation Configuration**: Instantly switch between vehicles, environments, pilot tuning profiles, and procedural terrains using JSON configuration files.
-* **3D Mission Dashboard**: Includes a real-time web dashboard built with Three.js for telemetry visualization, route planning, and live fault injection.
-* **Batch Mode & CI Ready**: Includes a headless batch runner for Monte Carlo simulations without the F´ GDS overhead.
+### Mars orbiter (3U CubeSat, beta)
+- **Physics**: J2 orbit propagation around Mars, eclipses in the shadow of Mars, gravity-gradient and solar-pressure torques.
+- **Flight software**: 3-axis attitude determination and control (ADCS), reaction wheels, star tracker, cold-gas thrusters.
 
 ---
 
-## 🏗️ Architecture Overview
+## Key features
 
-MissionTestKit uses standard F´ Ports to create a clean boundary between the flight software (`FlightCtrl`) and the physical truth (`HeliSim`).
+* **Software-in-the-loop**: the flight software components are separate from the simulation components. The flight software only sees simulated sensor data (IMU, rangefinder, visual odometry) with noise, delay and injected faults.
+* **Deterministic**: the simulation runs synchronously inside an F´ rate group, so the same seed gives the same flight. This suits automated tests and Monte Carlo campaigns.
+* **Configuration without recompiling**: vehicles, environments, pilot profiles and procedural terrains are JSON files.
+* **Web dashboard** (Three.js): telemetry, route planning, fault injection, and replay of recorded flights.
+* **Batch mode**: a headless runner for Monte Carlo campaigns, without the F´ GDS.
+* **Tested**: 123 unit tests and 49 end-to-end tests (see [docs/TESTING.md](docs/TESTING.md)).
+
+---
+
+## Architecture
+
+MissionTestKit uses standard F´ ports as the boundary between the flight software (`FlightCtrl`) and the simulated vehicle (`HeliSim`).
 
 ```mermaid
 graph TD
@@ -81,27 +89,27 @@ graph TD
 
 ---
 
-## 📦 Project Structure
+## Project structure
 
-MissionTestKit is designed as a standalone **F´ Library** and can be integrated into any F´ project.
+MissionTestKit is a standalone **F´ library** and can be integrated into any F´ project.
 
 ```text
 MissionTestKit/
-├── library.cmake          # F´ Build system entry point
+├── library.cmake          # F´ build system entry point
 ├── MissionTestKit/        # Namespaced F´ modules
-│   ├── FlightCtrl/        # Helicopter FSW
-│   ├── HeliSim/           # Helicopter Physics
-│   ├── Ports/             # SIL Interface Contracts
+│   ├── FlightCtrl/        # Helicopter flight software
+│   ├── HeliSim/           # Helicopter physics
+│   ├── Ports/             # SIL interface contracts
 │   └── ...
 ├── MissionTestKitProject/ # F´ project deploying the library (MtkDeployment)
 ├── config/                # JSON vehicle & environment profiles
-├── docs/                  # Detailed SDDs and Architecture
-└── viz/                   # 3D Dashboard and Python tools
+├── docs/                  # Software design documents, architecture, guides
+└── viz/                   # 3D dashboard and Python tools
 ```
 
 ---
 
-## 🚀 Quick Start
+## Quick start
 
 ### Requirements
 
@@ -166,18 +174,30 @@ deployment in [MissionTestKitProject/](MissionTestKitProject/) is the complete e
 
 ---
 
-## 📚 Documentation
+## Known limitations
 
-For a deep dive into the physics models, navigation filters, and F´ integration, read our comprehensive documentation:
-- [Architecture & Data Flows](docs/ARCHITECTURE.md)
-- [Configuration Guide](docs/CONFIGURATION.md)
-- [Building & Testing](docs/BUILD_AND_RUN.md)
-- [Features Roadmap](docs/FEATURES.md)
+These are stated up front on purpose.
+
+* **No validation against real data.** Rotor speed, power, thrust margin, IMU biases and the rest are plausible for an Ingenuity-class vehicle, but they are not calibrated. Treat results as a way to exercise flight software, not as predictions of real flight behaviour.
+* **Simplified sensors and estimator.** The navigation camera is a 96×96 synthetic render that always looks straight down (it does not rotate with roll and pitch) and has no lens distortion or motion blur. The navigation filter has fixed gains, not an EKF with covariances.
+* **Models are tuned for Mars.** Earth, Titan and the Moon were removed: in dense air the rotor model (thrust controlled by rotor speed only, no collective pitch) did not hold up under turbulence.
+* **The baseline flight software is immature.** It does not choose landing sites, so emergency landings on slopes or rocks can end in a crash (see the Monte Carlo results in [docs/REPORT_IT.md](docs/REPORT_IT.md), in Italian).
+* **Coarse time structure.** Simulated time advances in 1 s ticks of the F´ rate group; GDS telemetry arrives at 1 Hz and the flight recorder at 20 Hz.
+* **Single-author, single-environment.** Tested on Linux/WSL 2 with one F´ commit. No continuous integration.
 
 ---
 
-## 📄 License
+## Documentation
+
+- [Architecture & data flows](docs/ARCHITECTURE.md)
+- [Configuration guide](docs/CONFIGURATION.md)
+- [Building & testing](docs/BUILD_AND_RUN.md)
+- [Roadmap](docs/FEATURES.md): planned work, much of it **not implemented yet**
+
+---
+
+## License
 
 [Apache-2.0](LICENSE), like F´.
 
-*Developed with the help of generative AI, disclosed following the NASA F´ AI policy (see [docs/README.md](docs/README.md#use-of-generative-ai)).*
+*Developed with the help of generative AI, disclosed following the spirit of the NASA F´ AI policy (see [docs/README.md](docs/README.md#use-of-generative-ai)).*
